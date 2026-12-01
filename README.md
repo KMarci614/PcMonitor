@@ -1,84 +1,43 @@
 # PC Monitor
 
-**Készítette:** Kimmel Márton  
-**Neptun Kód:** FXNH0V  
-**Tantárgy:** Szkript nyelvek Levelező 2026  
-**Intézmény:** Dunaújvárosi Egyetem
+Készítette: Kimmel Márton  
+Tantárgy: Szkript nyelvek Levelező 2026  
+Dunaújvárosi Egyetem
 
-## A projekt leírása
+## Leírás
 
-Egyszerű, grafikus felülettel rendelkező Python alkalmazás, amely a számítógép erőforrásainak kihasználtságát jeleníti meg.
+A program a számítógép CPU, RAM és C: meghajtó
+kihasználtságát mutatja százalékosan és grafikus sávokkal.
+A frissítés gombbal újra lekérdezhetők az adatok.
+Alul látható az utolsó frissítés időpontja.
 
-A program százalékos értékekkel és grafikus sávokkal mutatja a processzor, a memória és a C: meghajtó kihasználtságát.
+## Használt modulok
 
-## Funkciók
+- tkinter: grafikus felület
+- tkinter.ttk: Progressbar
+- datetime (tanult modul): now(), strftime()
+- psutil (bemutatandó modul): cpu_percent(),
+  virtual_memory(), disk_usage()
+- km_monitor: saját modul
 
-- Processzorkihasználtság megjelenítése
-- Memóriahasználat megjelenítése
-- Lemezhasználat megjelenítése
-- Adatok frissítése gombnyomásra
-- Utolsó frissítés időpontjának megjelenítése
+A tkinterben használt függvények és metódusok:
+Tk(), Label(), Button(), pack(), config(), geometry(),
+title(), resizable(), mainloop().
 
-## Modulok és használt függvények
+## Saját függvény és osztály
 
-### tkinter
-A grafikus felület létrehozása és kezelése.
+km_get_usage(): lekérdezi a CPU, RAM és lemez adatait.
 
-- Tk()
-- Label()
-- Button()
-- pack()
-- config()
-- title()
-- geometry()
-- resizable()
-- mainloop()
+KMMonitor: a program grafikus felületét kezelő osztály.
+Az __init__() létrehozza a felületet, a km_refresh()
+pedig frissíti az adatokat a gomb megnyomásakor.
 
-### tkinter.ttk
-A grafikus sávok megjelenítése.
+## Futtatás
 
-- Progressbar()
+A program Windowsra készült.
 
-### datetime (tanult modul)
-A frissítés időpontjának meghatározása.
+A psutil telepítése:
+pip install -r requirements.txt
 
-- now()
-- strftime()
-
-### psutil (bemutatandó modul)
-Rendszeradatok lekérdezése.
-
-- cpu_percent()
-- virtual_memory()
-- disk_usage()
-
-### km_monitor (saját modul)
-
-- km_get_usage(): a processzor, a memória és a lemez kihasználtságának lekérdezése.
-
-## Saját osztály
-
-KMMonitor
-
-- __init__(): a grafikus felület létrehozása.
-- km_refresh(): az adatok lekérdezése és frissítése a grafikus felületen.
-
-## Eseménykezelés
-
-A Frissítés gomb megnyomásakor a km_refresh() metódus fut le.
-
-## Telepítés és futtatás
-
-A program Windows operációs rendszerhez készült.
-
-A szükséges külső modul telepítése:
-
-    python -m pip install -r requirements.txt
-
-A program indítása:
-
-    python main.py
-
-## Jelenlegi állapot
-
-A program elkészült és működőképes.
+Indítás:
+python main.py
